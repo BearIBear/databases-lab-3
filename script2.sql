@@ -56,7 +56,7 @@ BEGIN
 
     IF location_to_insert IS DISTINCT FROM proper_location THEN
         NEW.location_id := proper_location;
-        RAISE 'Hello';
+        RAISE NOTICE 'Ваша локация была неверна и была заменена на %', proper_location;
     END IF;
 
     RETURN NEW;
